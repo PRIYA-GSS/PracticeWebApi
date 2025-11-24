@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+using PracticeWebApi.DataAccess.Entities;
 using PracticeWebApi.Interfaces.IManagers;
 using PracticeWebApi.Interfaces.IRepositories;
 using PracticeWebApi.Models.DTOs;
 using Dto = PracticeWebApi.Models.DTOs;
 using Entity = PracticeWebApi.DataAccess.Entities;
+using BCrypt.Net;
 namespace PracticeWebApi.Managers
 {
     public class EmployeeManager : IEmployeeManager
@@ -64,6 +66,39 @@ namespace PracticeWebApi.Managers
             return _mapper.Map<IList<Dto.EmployeeWithDepartmentDto>>(queries.ToList());
         }
 
+
+        public async Task<Dto.AuthenticationResponseDto> ValidateUserAsync(string email, string password)
+        {
+            var employees = await _repo.GetAllAsync();
+            var employee = employees.FirstOrDefault(x => x.Email == email && x.IsActive==true);
+
+            if (employee == null)
+                return null;
+
+            // Verify hashed password
+            if (!BCrypt.Net.BCrypt.Verify(password, employee.PasswordHash))
+                return null;
+
+            return _mapper.Map<Dto.AuthenticationResponseDto>(employee);
+        }
+
+
+        public async Task<bool> RegisterAsync(Dto.RegisterDto registerDto)
+        {
+            var employees = await _repo.GetAllAsync();
+            var existingEmployee = employees.FirstOrDefault(x => x.Email == registerDto.Email);
+
+            if (existingEmployee != null)
+                return false; 
+
+            var newEmployee = _mapper.Map<Employee>(registerDto);
+            newEmployee.PasswordHash = BCrypt.Net.BCrypt.HashPassword(registerDto.Password);
+            newEmployee.IsActive = true;
+            newEmployee.CreatedOn = DateTime.UtcNow;
+
+            await _repo.AddAsync(newEmployee);
+            return true;
+        }
 
         public async Task<IList<Dto.EmployeeWithDepartmentDto>> GetAllAsync()
         {

@@ -6,8 +6,10 @@ using System.Threading.Tasks;
 using Dto = PracticeWebApi.Models.DTOs;
 namespace PracticeWebApi.Interfaces.IServices
 {
+
     public interface IEmployeeService
     {
+        
         Task<IList<Dto.EmployeeWithDepartmentDto>> GetEmployeesByFilter(Dto.EmployeeFilterRequest Filter);
 
         Task<IList<Dto.EmployeeWithDepartmentDto>> GetAllAsync();

@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using BCrypt.Net;
+using PracticeWebApi.DataAccess.Entities;
+using PracticeWebApi.Models.DTOs;
 using Dto = PracticeWebApi.Models.DTOs;
 using Entity = PracticeWebApi.DataAccess.Entities;
-using BCrypt.Net;
 namespace PracticeWebApi.Mappings
 {
     public class MappingProfile : Profile
@@ -17,6 +19,8 @@ namespace PracticeWebApi.Mappings
                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.DepartmentId))
                .ForMember(dest => dest.DeptName, opt => opt.MapFrom(src => src.Name))
                .ForMember(dest => dest.DeptCode, opt => opt.MapFrom(src => src.Code));
+
+
 
             //Employee mappings
             CreateMap<Dto.EmployeeCreateDto, Entity.Employee>()
@@ -55,7 +59,16 @@ namespace PracticeWebApi.Mappings
                 });
             CreateMap<Dto.LoginDto, Entity.Employee>()
                 .ForMember(dest => dest.PasswordHash, opt => opt.Ignore());
-                
+
+
+            CreateMap<Entity.Employee, Dto.AuthenticationResponseDto>()
+                        .ForMember(dest => dest.EmployeeId, opt => opt.MapFrom(src => src.EmployeeId))
+                        .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Email))
+                        .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FirstName + " " + src.LastName));
+
+
+
+
 
         }
     }

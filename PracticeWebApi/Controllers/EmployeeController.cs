@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PracticeWebApi.Interfaces.IServices;
@@ -18,7 +19,7 @@ namespace PracticeWebApi.Controllers
 
 
 
-
+        [Authorize]
 
         [HttpGet]
         public async Task<IActionResult> GetAll(Dto.EmployeeFilterRequest employee)

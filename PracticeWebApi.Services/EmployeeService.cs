@@ -10,6 +10,8 @@ namespace PracticeWebApi.Services
         {
             _manager = manager;
         }
+       
+
         public async Task<IList<Dto.EmployeeWithDepartmentDto>> GetEmployeesByFilter(Dto.EmployeeFilterRequest Filter) =>await _manager.GetEmployeesByFilter(Filter);
 
         public async Task<IList<Dto.EmployeeWithDepartmentDto>> GetAllAsync() => await _manager.GetAllAsync();

@@ -3,6 +3,8 @@ namespace PracticeWebApi.Interfaces.IManagers
 {
     public interface IEmployeeManager
     {
+        Task<Dto.AuthenticationResponseDto> ValidateUserAsync(string email, string password);
+        Task<bool> RegisterAsync(Dto.RegisterDto registerDto);
         Task<IList<Dto.EmployeeWithDepartmentDto>> GetEmployeesByFilter(Dto.EmployeeFilterRequest Filter);
         Task<IList<Dto.EmployeeWithDepartmentDto>> GetAllAsync();
         Task<Dto.EmployeeWithDepartmentDto> GetByIdAsync(int id);
